@@ -228,10 +228,10 @@
       "tags": ["mobile"],
       "name": { "en": "Supermarket Price Comparer", "fr": "Comparateur de prix (Supermarché)" },
       "url": "https://github.com/Laclaverie/app-comparer",
-      "status": { "en": "[Personal Project / Solo]", "fr": "[Projet personnel / Solo]" },
+      "status": { "en": "[Personal Project / Solo, AI-assisted]", "fr": "[Projet personnel / Solo, assisté par IA]" },
       "desc": {
-        "en": "Android app that scans product barcodes and compares prices across local stores. Functional prototype with REST API and database.",
-        "fr": "Application Android comparant les prix d'un produit entre différents magasins via scan de code-barres. Prototype fonctionnel avec API REST et base de données."
+        "en": "Flutter app: scan a product's barcode to compare its price across local stores, with price history per store and the best deal. Monorepo with a Flutter client (local Drift/SQLite cache), two Dart servers (gateway + data), shared models and API contracts, unit tests. Prototype, 2025.",
+        "fr": "Application Flutter : scanner le code-barres d'un produit pour comparer son prix entre magasins, avec l'historique des prix par magasin et la meilleure offre. Monorepo avec un client Flutter (cache local Drift/SQLite), deux serveurs Dart (passerelle + données), modèles et contrats d'API partagés, tests unitaires. Prototype, 2025."
       }
     },
     {

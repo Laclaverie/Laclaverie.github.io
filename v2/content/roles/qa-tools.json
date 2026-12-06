@@ -6,8 +6,22 @@
   },
   "profile": "qa-tools",
   "experience": {
-    "ubisoft": ["npc-sanity", "csharp-tooling", "test-framework", "observability", "collaboration"],
-    "matrox": ["guided-filter", "design-docs", "testing"]
+    "ubisoft": [
+      "npc-sanity",
+      "csharp-tooling",
+      "test-framework",
+      "observability",
+      "collaboration"
+    ],
+    "matrox": [
+      "guided-filter",
+      "design-docs",
+      "testing"
+    ]
   },
-  "projects": ["expense-tracker", "qat-game"]
+  "projects": [
+    "expense-tracker",
+    "price-comparer",
+    "qat-game"
+  ]
 }
