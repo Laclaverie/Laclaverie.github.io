@@ -71,14 +71,14 @@
       "id": "tools",
       "label": "skillsTools",
       "value": {
-        "en": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D",
+        "en": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Visual Studio (debugger), Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, Confluence, OpenCV, Unity3D",
         "fr": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D"
       }
     },
     {
       "id": "languages",
       "label": "skillsLanguages",
-      "value": { "en": "French (Native), English (Professional, written & spoken — weekly with international teams)", "fr": "Français (Natif), Anglais (Professionnel, écrit et oral — hebdomadaire avec des équipes internationales)" }
+      "value": { "en": "French (Native), English (Fluent — cross-team meetings and sprint-review presentations)", "fr": "Français (Natif), Anglais (Courant — réunions inter-équipes et présentations de sprint reviews)" }
     },
     {
       "id": "residency",
