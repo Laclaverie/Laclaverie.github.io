@@ -145,8 +145,8 @@
           "id": "test-framework",
           "tags": ["qa", "tools", "ci"],
           "text": {
-            "en": "Test framework and developer tools: with a teammate, built and deployed a Visual Studio test explorer for the engine's test framework (run any functional test in one click and get a short report), used by all programmers; CI integration for game package qualification (artifact collection, automatic Jira creation). Technical bridge between game programmers and CI/CD.",
-            "fr": "Framework de tests et outils développeurs : avec un collègue, développement et déploiement d'un explorateur de tests Visual Studio pour le framework de tests du moteur (lancer n'importe quel test fonctionnel en un clic, avec un court rapport), utilisé par tous les programmeurs ; intégration CI pour la qualification des packages de jeu (collecte d'artefacts, tickets Jira automatiques). Pont technique entre programmeurs jeu et CI/CD."
+            "en": "Test framework and developer tools: with a teammate, built and deployed a Visual Studio test explorer so any programmer can run an engine functional test locally in one click and iterate fast (official runs go through the promotion pipeline); CI integration for game package qualification (artifact collection, automatic Jira creation).",
+            "fr": "Framework de tests et outils développeurs : avec un collègue, développement et déploiement d'un explorateur de tests Visual Studio pour que tout programmeur lance un test fonctionnel du moteur en local en un clic et itère vite (les exécutions officielles passent par le pipeline de promotion) ; intégration CI pour la qualification des packages de jeu (collecte d'artefacts, tickets Jira automatiques)."
           }
         },
         {
