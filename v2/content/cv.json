@@ -65,7 +65,7 @@
     {
       "id": "programming",
       "label": "skillsProgramming",
-      "value": { "en": "C++ (6+ yrs incl. studies, 3+ professional), C# (3+ yrs professional), Python, SQL", "fr": "C++ (6+ ans dont études, 3+ en entreprise), C# (3+ ans en entreprise), Python, SQL" }
+      "value": { "en": "C++ (4 yrs professional, 6+ incl. studies), C# (3+ yrs professional), SQL, Python (personal projects)", "fr": "C++ (4 ans en entreprise, 6+ avec les études), C# (3+ ans en entreprise), SQL, Python (projets personnels)" }
     },
     {
       "id": "tools",
@@ -105,8 +105,8 @@
     }
   ],
   "teamNote": {
-    "en": "Note: All work below carried out collaboratively in small teams (3–4 programmers), from design to implementation, with other teams consulted for feedback on the shared technologies used.",
-    "fr": "Note : Tous les travaux ci-dessous réalisés en petites équipes (3 à 4 programmeurs), de la conception à l'implémentation, en collaboration avec les autres équipes pour recueillir des retours sur les technologies partagées."
+    "en": "Note: All work below carried out collaboratively in small Scrum teams (3–4 programmers), from design to implementation, with other teams consulted for feedback on the shared technologies used.",
+    "fr": "Note : Tous les travaux ci-dessous réalisés en petites équipes Scrum (3 à 4 programmeurs), de la conception à l'implémentation, en collaboration avec les autres équipes pour recueillir des retours sur les technologies partagées."
   },
   "experience": [
     {
@@ -133,8 +133,8 @@
           "id": "npc-sanity",
           "tags": ["qa", "tools", "engine"],
           "text": {
-            "en": "Core contributor to NPC Sanity across three releases (v1: AC Shadows, v1.5: its DLC, v2: AC Black Flag Resynced) — a team-built validation tool monitoring thousands of NPCs across 32 combinatorial states and quest setups, distributed across 6 machines (~120h runtime). Caught multiple regressions pre-ship. Helped design the v2 dynamic CI test generation (Jira reports for Level Designers), generalizing it to any high-combinatorial test type.",
-            "fr": "Contributeur principal de NPC Sanity sur trois sorties (v1 : AC Shadows, v1.5 : son DLC, v2 : AC Black Flag Resynced) — outil de validation construit en équipe, surveillant des milliers de NPCs sur 32 états combinatoires et configurations de quêtes, distribué sur 6 machines (~120h d'exécution). Détection de nombreuses régressions avant la sortie. Participation à la conception de la v2 et de sa génération dynamique de tests en CI (rapports Jira pour Level Designers), généralisée à tout type de tests à haute combinatoire."
+            "en": "Core contributor to NPC Sanity (v1: AC Shadows and its DLC, v2: AC Black Flag Resynced): a validation tool checking thousands of NPCs across 32 combinatorial states and quest setups on 6 machines (~120h per run). It caught regressions before ship, and technical directors and level designers asked to keep it among the last systems shut down after release. My part: built the Jira reporting they asked for (C#, ~3 months): parsed CI test artifacts, extended the Anvil editor's Jira stack with custom formatters (summary, description, attachments, custom fields), grouped ~500 runs per cycle by region, then migrated it from a CI script to an editor plugin. Also added engine features for the v2 port and validated v1 against v2 side by side.",
+            "fr": "Contributeur principal de NPC Sanity (v1 : AC Shadows et son DLC, v2 : AC Black Flag Resynced) : outil de validation vérifiant des milliers de PNJ sur 32 états combinatoires et configurations de quêtes, sur 6 machines (~120 h par exécution). Il a détecté des régressions avant la sortie, et directeurs techniques et level designers ont demandé qu'il soit parmi les derniers systèmes arrêtés après la sortie. Ma part : le reporting Jira qu'ils demandaient (C#, ~3 mois) : analyse des artefacts de tests CI, extension de la pile Jira de l'éditeur Anvil avec des formateurs sur mesure (résumé, description, pièces jointes, champs personnalisés), regroupement des ~500 exécutions par région, puis migration d'un script CI vers un plugin de l'éditeur. Ajout de fonctionnalités moteur pour le portage v2 et validation côte à côte v1/v2."
           },
           "webExtra": {
             "en": "Valued enough that AI technical directors and level designers requested it be among the last systems decommissioned during post-release scale-down.",
@@ -145,16 +145,16 @@
           "id": "csharp-tooling",
           "tags": ["tools", "ci"],
           "text": {
-            "en": "Helped design and build, with my team, a metadata-driven test pipeline for the monorepo shared by 5 productions, spanning 6 codebases (4 C#, 2 C++) integrated through file contracts rather than shared libraries: metadata validated at project generation (in-house Sharpmake extension), resolved at compile time via our C++ code generator, stored in a database; CI generates tests by state (promotion, official, quarantine) and promotes new tests automatically from JUnit results, with Teams notifications to owners. End-to-end prototype validated, now rolling out.",
-            "fr": "Conception et développement, avec mon équipe, d'un pipeline de tests piloté par les métadonnées pour le monorepo partagé entre 5 productions, réparti sur 6 bases de code (4 C#, 2 C++) reliées par des contrats de fichiers plutôt que des bibliothèques partagées : métadonnées validées à la génération des projets (extension interne de Sharpmake), résolues à la compilation via notre générateur de code C++, stockées en base de données ; la CI génère les tests selon leur état (promotion, officiel, quarantaine) et promeut automatiquement les nouveaux tests à partir des résultats JUnit, avec notifications Teams aux responsables. Prototype de bout en bout validé, déploiement en cours."
+            "en": "Metadata-driven test pipeline for the monorepo shared by 5 productions (6 codebases, 4 C# and 2 C++, integrated through file contracts): CI generates tests by state (promotion, official, quarantine) and promotes new tests automatically from JUnit results, with Teams notifications to owners. Co-designed the promotion flow with my team. My part: the metadata source of truth and validation: a Sharpmake (C#) extension feeding our C++ code generator, test attributes ([Timeout], [Owners], [CiStage]…) compiled into per-test metadata, and runtime resolution and validation for data-driven tests inheriting from C++ templates. Now moving test generation into the packaging flow (a failure blocks publication). End-to-end prototype validated, rolling out.",
+            "fr": "Pipeline de tests piloté par les métadonnées pour le monorepo partagé entre 5 productions (6 bases de code, 4 C# et 2 C++, reliées par des contrats de fichiers) : la CI génère les tests selon leur état (promotion, officiel, quarantaine) et promeut automatiquement les nouveaux tests à partir des résultats JUnit, avec notifications Teams aux responsables. Conception du flux de promotion avec mon équipe. Ma part : la source de vérité et la validation des métadonnées : extension Sharpmake (C#) alimentant notre générateur de code C++, attributs de tests ([Timeout], [Owners], [CiStage]…) compilés en métadonnées par test, et résolution et validation à l'exécution des tests pilotés par données héritant de modèles C++. En cours : intégration de la génération des tests au flux de packaging (un échec bloque la publication). Prototype de bout en bout validé, déploiement en cours."
           }
         },
         {
           "id": "test-framework",
           "tags": ["qa", "tools", "ci"],
           "text": {
-            "en": "Maintained and evolved the Anvil Pipeline test framework: VS test adapter (run functional tests locally or on CI machines), automated CI integration for game package qualification (artifact collection, auto Jira creation). Technical bridge between game programmers and CI/CD infrastructure.",
-            "fr": "Maintenance et évolution de l'écosystème de tests d'Anvil Pipeline : test adapter Visual Studio (exécution locale ou sur machines CI), intégration CI pour la qualification des packages de jeu (collecte d'artefacts, tickets Jira automatiques). Pont technique entre programmeurs jeu et infrastructure CI/CD."
+            "en": "Test framework and developer tools: with a teammate, built and deployed a Visual Studio test explorer for the engine's test framework (run any functional test in one click and get a short report), used by all programmers; CI integration for game package qualification (artifact collection, automatic Jira creation). Technical bridge between game programmers and CI/CD.",
+            "fr": "Framework de tests et outils développeurs : avec un collègue, développement et déploiement d'un explorateur de tests Visual Studio pour le framework de tests du moteur (lancer n'importe quel test fonctionnel en un clic, avec un court rapport), utilisé par tous les programmeurs ; intégration CI pour la qualification des packages de jeu (collecte d'artefacts, tickets Jira automatiques). Pont technique entre programmeurs jeu et CI/CD."
           }
         },
         {

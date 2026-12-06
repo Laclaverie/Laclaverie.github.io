@@ -9,5 +9,5 @@
     "ubisoft": ["npc-sanity", "csharp-tooling", "test-framework", "observability", "collaboration"],
     "matrox": ["guided-filter", "design-docs", "testing"]
   },
-  "projects": ["expense-tracker", "ticket-analyzer", "price-comparer", "qat-game"]
+  "projects": ["expense-tracker", "qat-game"]
 }
