@@ -2,7 +2,9 @@
    - dist/index.html            → default CV (role: qa-tools), indexable
    - dist/<company>/<role>/     → per-application variants, noindex
    - cv-en.pdf / cv-fr.pdf next to each page (skip with --no-pdf)
-   Usage: node v2/build.js [--no-pdf] */
+   - --all-roles: also renders every role template at dist/_roles/<id>/ (local check only,
+     so the 2-page test covers templates no application uses yet; never deployed)
+   Usage: node v2/build.js [--no-pdf] [--all-roles] */
 'use strict';
 
 const fs = require('fs');
@@ -13,6 +15,7 @@ const ROOT = __dirname;
 const DIST = path.join(ROOT, 'dist');
 const PORT = 9877;
 const NO_PDF = process.argv.includes('--no-pdf');
+const ALL_ROLES = process.argv.includes('--all-roles');
 const DEFAULT_ROLE = 'qa-tools';
 
 const t = (field, lang) => (field == null ? '' : typeof field === 'string' ? field : field[lang] || field.en || '');
@@ -21,13 +24,44 @@ function readJson(p) {
 	return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
-const content = readJson(path.join(ROOT, 'content', 'cv.json'));
+/* Years are computed from start dates at build time, so the CV never goes stale.
+   Rounded DOWN to the half year (never overstate). Content uses {{tokens}}. */
+const UBISOFT_START = new Date('2023-05-08');
+const MATROX_MONTHS = 6; // Oct 2022 – Apr 2023 internship
+function monthsSince(d) {
+	const now = new Date();
+	return (now.getFullYear() - d.getFullYear()) * 12 + (now.getMonth() - d.getMonth()) - (now.getDate() < d.getDate() ? 1 : 0);
+}
+const halfYears = (months) => Math.floor(months / 6) / 2;
+const fmtYears = (y, lang) => (Number.isInteger(y) ? String(y) : lang === 'fr' ? String(y).replace('.', ',') : String(y));
+const ubisoftMonths = monthsSince(UBISOFT_START);
+const TOKENS = {
+	ubisoftYears: (lang) => fmtYears(halfYears(ubisoftMonths), lang), // "3.5" / "3,5"
+	cppProYears: (lang) => fmtYears(halfYears(ubisoftMonths + MATROX_MONTHS), lang), // C++ professional
+	csharpProYears: () => String(Math.floor(ubisoftMonths / 12)), // used as "N+"
+};
+function fillTokens(node, lang) {
+	if (typeof node === 'string') {
+		return node.replace(/\{\{(\w+)\}\}/g, (m, k) => {
+			if (!TOKENS[k]) throw new Error(`Unknown content token ${m}`);
+			return TOKENS[k](lang || 'en');
+		});
+	}
+	if (Array.isArray(node)) return node.map((x) => fillTokens(x, lang));
+	if (node && typeof node === 'object') {
+		const isLangPair = Object.keys(node).every((k) => k === 'en' || k === 'fr');
+		return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, fillTokens(v, isLangPair ? k : lang)]));
+	}
+	return node;
+}
+
+const content = fillTokens(readJson(path.join(ROOT, 'content', 'cv.json')));
 const applications = readJson(path.join(ROOT, 'content', 'applications.json'));
 const { renderHtml, renderMarkdown, renderJsonResume } = require('./render');
 
 const roles = {};
 for (const file of fs.readdirSync(path.join(ROOT, 'content', 'roles'))) {
-	const role = readJson(path.join(ROOT, 'content', 'roles', file));
+	const role = fillTokens(readJson(path.join(ROOT, 'content', 'roles', file)));
 	roles[role.id] = role;
 }
 
@@ -67,7 +101,9 @@ function resolveVariant(roleId, application) {
 		labels: content.labels,
 		headline: role.headline,
 		profile: content.profiles[role.profile],
-		skills: role.skills || content.skills,
+		// A role overrides only the skill lines it lists (matched by id); the rest stay global,
+		// so shared lines (years, languages, residency) can't drift per role.
+		skills: content.skills.map((s) => (role.skills || []).find((r) => r.id === s.id) || s),
 		highlights: role.highlights === false ? [] : content.highlights,
 		teamNote: content.teamNote,
 		experience,
@@ -233,6 +269,16 @@ async function main() {
 		writePage(dir, variant, { noindex: true, pdfBaseName: base, pageUrl: `https://laclaverie.github.io/${app.path}/` });
 		pages.push({ dir, urlPath: '/' + app.path + '/', pdfBaseName: base });
 		console.log(`Page: /${app.path}/ (${app.company}, role ${app.role})`);
+	}
+
+	if (ALL_ROLES) {
+		for (const id of Object.keys(roles).filter((r) => r !== DEFAULT_ROLE)) {
+			const dir = path.join(DIST, '_roles', id);
+			const base = `pierre-laclaverie-cv-role-${id}`;
+			writePage(dir, resolveVariant(id, null), { noindex: true, pdfBaseName: base, pageUrl: `https://laclaverie.github.io/_roles/${id}/` });
+			pages.push({ dir, urlPath: `/_roles/${id}/`, pdfBaseName: base });
+			console.log(`Page: /_roles/${id}/ (role template preview, local only)`);
+		}
 	}
 
 	writeVersionsIndex();

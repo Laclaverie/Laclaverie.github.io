@@ -1,13 +1,26 @@
 {
   "id": "csharp-integration",
   "headline": {
-    "en": "Software Developer • C# • Test Automation • Imaging",
-    "fr": "Développeur Logiciel • C# • Automatisation de Tests • Imagerie"
+    "en": "Software Developer • C# • Test Automation • Tooling",
+    "fr": "Développeur Logiciel • C# • Automatisation de Tests • Outillage"
   },
   "profile": "csharp-integration",
   "experience": {
-    "ubisoft": ["csharp-tooling", "test-framework", "npc-sanity", "collaboration", "observability"],
-    "matrox": ["guided-filter", "design-docs", "testing"]
+    "ubisoft": [
+      "csharp-tooling",
+      "test-framework",
+      "npc-sanity",
+      "collaboration",
+      "observability"
+    ],
+    "matrox": [
+      "guided-filter",
+      "design-docs",
+      "testing"
+    ]
   },
-  "projects": ["ticket-analyzer", "facial-recognition", "price-comparer", "qat-game"]
+  "projects": [
+    "expense-tracker",
+    "price-comparer"
+  ]
 }

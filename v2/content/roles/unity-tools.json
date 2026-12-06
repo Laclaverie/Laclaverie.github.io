@@ -6,8 +6,23 @@
   },
   "profile": "unity-tools",
   "experience": {
-    "ubisoft": ["csharp-tooling", "npc-sanity", "test-framework", "collaboration", "observability"],
-    "matrox": ["guided-filter", "design-docs", "testing"]
+    "ubisoft": [
+      "csharp-tooling",
+      "npc-sanity",
+      "test-framework",
+      "collaboration",
+      "observability"
+    ],
+    "matrox": [
+      "guided-filter",
+      "design-docs",
+      "testing"
+    ]
   },
-  "projects": ["qat-game", "psyhunt", "ticket-analyzer", "facial-recognition"]
+  "projects": [
+    "qat-game",
+    "psyhunt",
+    "expense-tracker",
+    "price-comparer"
+  ]
 }

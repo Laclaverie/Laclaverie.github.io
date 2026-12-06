@@ -24,8 +24,8 @@ v2/
     cv.json            # single source of truth — every line of content, EN + FR.
                        # Experience bullets and projects have stable IDs + tags.
     roles/*.json       # one template per kind of role: picks the headline, profile,
-                       # which bullets/projects appear (and their order), and an
-                       # optional role-specific skills line.
+                       # which bullets/projects appear (and their order), and can
+                       # replace individual skill lines (matched by id).
     applications.json  # one entry per job application (~6 lines): path, company,
                        # role template, job title -> its own page + named PDFs.
   render.js            # content -> static HTML (EN at /, FR at /fr/), Markdown, JSON Resume
@@ -39,6 +39,11 @@ v2/
 
 A per-company page lives at `/<company>/<role>/` (set to `noindex`), with PDFs named
 `pierre-laclaverie-cv-<company>-<role>-{en,fr}.pdf`. The default CV is at `/` (French at `/fr/`).
+
+### Years that never go stale
+
+Content never hard-codes "N years": it uses tokens (`{{ubisoftYears}}`, `{{cppProYears}}`…)
+that the build computes from start dates, rounded down to the half year.
 
 ### Readable by people *and* by software
 
@@ -56,6 +61,7 @@ everywhere — nothing hidden, nothing written only for machines.
 npm ci             # install (puppeteer + pdf-parse)
 npm run build      # generate dist/ (pages + PDFs)
 npm run build:fast # skip PDFs (quick content preview)
+node v2/build.js --all-roles  # also preview every role template at /_roles/<id>/ (local check, not deployed)
 npm run test       # assert every PDF is <= 2 pages
 npm run serve      # preview dist/ at http://localhost:9880/
 ```
