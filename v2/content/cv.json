@@ -9,6 +9,7 @@
   },
   "labels": {
     "profileTitle": { "en": "Profile", "fr": "Profil" },
+    "skillsTitle": { "en": "Skills", "fr": "Compétences" },
     "skillsProgramming": { "en": "Programming:", "fr": "Programmation :" },
     "skillsTools": { "en": "Tools & Frameworks:", "fr": "Outils & Frameworks :" },
     "skillsLanguages": { "en": "Languages:", "fr": "Langues :" },
@@ -24,8 +25,8 @@
   },
   "profiles": {
     "qa-tools": {
-      "en": "Test automation programmer specializing in tool development for game production, working daily with CI/CD pipelines (TeamCity, GitLab CI). Experienced in architecting large-scale automated test systems (C++, C#) and developing image processing filters (C++/OpenCV). Involved across the full development lifecycle, from design to production delivery.",
-      "fr": "Programmeur spécialisé dans l'automatisation de tests et le développement d'outils pour le jeu vidéo, travaillant quotidiennement avec des pipelines CI/CD (TeamCity, GitLab CI). Expérience dans l'architecture de systèmes de tests automatisés à grande échelle (C++, C#) et le développement de filtres d'images (C++/OpenCV). Impliqué sur l'ensemble du cycle de développement, de la conception à la mise en production."
+      "en": "Test automation programmer specializing in tool development for game production, working daily with CI/CD pipelines (TeamCity, GitLab CI). Three and a half years at Ubisoft helping build large-scale automated test systems (C++, C#) and the tooling that makes test automation easy to adopt. Involved across the full development lifecycle, from design to production delivery.",
+      "fr": "Programmeur spécialisé dans l'automatisation de tests et le développement d'outils pour le jeu vidéo, travaillant quotidiennement avec des pipelines CI/CD (TeamCity, GitLab CI). Trois ans et demi chez Ubisoft à construire des systèmes de tests automatisés à grande échelle (C++, C#) et l'outillage qui rend l'automatisation des tests facile à adopter. Impliqué sur l'ensemble du cycle de développement, de la conception à la mise en production."
     },
     "csharp-integration": {
       "en": "Software developer (C#, C++) with three years at Ubisoft building large-scale test automation and developer tooling, and an image processing background (engineering degree + Matrox Imaging). Used to maintaining frameworks consumed by many teams, monitoring services through automated tests in CI, and carrying features from design to production in an agile, bilingual environment.",
@@ -64,20 +65,20 @@
     {
       "id": "programming",
       "label": "skillsProgramming",
-      "value": { "en": "C++, C#, Python, SQL", "fr": "C++, C#, Python, SQL" }
+      "value": { "en": "C++ (6+ yrs incl. studies, 3+ professional), C# (3+ yrs professional), Python, SQL", "fr": "C++ (6+ ans dont études, 3+ en entreprise), C# (3+ ans en entreprise), Python, SQL" }
     },
     {
       "id": "tools",
       "label": "skillsTools",
       "value": {
-        "en": "xUnit/NUnit, Catch2, VS Test Adapter, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D",
-        "fr": "xUnit/NUnit, Catch2, VS Test Adapter, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D"
+        "en": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D",
+        "fr": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D"
       }
     },
     {
       "id": "languages",
       "label": "skillsLanguages",
-      "value": { "en": "French (Native), English (Professional)", "fr": "Français (Natif), Anglais (Professionnel)" }
+      "value": { "en": "French (Native), English (Professional, written & spoken — weekly with international teams)", "fr": "Français (Natif), Anglais (Professionnel, écrit et oral — hebdomadaire avec des équipes internationales)" }
     },
     {
       "id": "residency",
@@ -104,8 +105,8 @@
     }
   ],
   "teamNote": {
-    "en": "Note: All work below carried out collaboratively in small teams (~3 programmers + a lead), from design to implementation, with other teams consulted for feedback on the shared technologies used.",
-    "fr": "Note : Tous les travaux ci-dessous réalisés en équipe (~3 programmeurs + un lead), de la conception à l'implémentation, en collaboration avec les autres équipes pour recueillir des retours sur les technologies partagées."
+    "en": "Note: All work below carried out collaboratively in small teams (3–4 programmers), from design to implementation, with other teams consulted for feedback on the shared technologies used.",
+    "fr": "Note : Tous les travaux ci-dessous réalisés en petites équipes (3 à 4 programmeurs), de la conception à l'implémentation, en collaboration avec les autres équipes pour recueillir des retours sur les technologies partagées."
   },
   "experience": [
     {
@@ -144,8 +145,8 @@
           "id": "csharp-tooling",
           "tags": ["tools", "ci"],
           "text": {
-            "en": "Helped build a C# test-metadata system (user-provided and computed) for the monorepo shared by 5 productions, driving automatic test promotion in CI — monitored trial period, then assignment to the right stage (package-blocking, post-publish validation, daily, nightly). Automating repetitive tasks and improving user experience to get more developers engaged with test automation, from unit to functional to end-to-end tests (e.g. NPC Sanity).",
-            "fr": "Participation au développement d'un système C# de métadonnées de tests (fournies ou calculées) pour le monorepo partagé entre 5 productions, pilotant la promotion automatique des tests en CI — période de surveillance, puis affectation au bon stage (bloquant la publication de package, validation post-publication, quotidien, nocturne). Automatisation des tâches répétitives et amélioration de l'expérience utilisateur pour engager davantage de développeurs dans l'automatisation des tests, du test unitaire au fonctionnel jusqu'au end-to-end (ex. NPC Sanity)."
+            "en": "Helped design and build, with my team, a metadata-driven test pipeline for the monorepo shared by 5 productions, spanning 6 codebases (4 C#, 2 C++) integrated through file contracts rather than shared libraries: metadata validated at project generation (in-house Sharpmake extension), resolved at compile time via our C++ code generator, stored in a database; CI generates tests by state (promotion, official, quarantine) and promotes new tests automatically from JUnit results, with Teams notifications to owners. End-to-end prototype validated, now rolling out.",
+            "fr": "Conception et développement, avec mon équipe, d'un pipeline de tests piloté par les métadonnées pour le monorepo partagé entre 5 productions, réparti sur 6 bases de code (4 C#, 2 C++) reliées par des contrats de fichiers plutôt que des bibliothèques partagées : métadonnées validées à la génération des projets (extension interne de Sharpmake), résolues à la compilation via notre générateur de code C++, stockées en base de données ; la CI génère les tests selon leur état (promotion, officiel, quarantaine) et promeut automatiquement les nouveaux tests à partir des résultats JUnit, avec notifications Teams aux responsables. Prototype de bout en bout validé, déploiement en cours."
           }
         },
         {
@@ -208,6 +209,17 @@
     }
   ],
   "projects": [
+    {
+      "id": "expense-tracker",
+      "tags": ["tools", "mobile"],
+      "name": { "en": "Expense Tracker (Flutter)", "fr": "Suivi de dépenses (Flutter)" },
+      "url": "https://github.com/Laclaverie/expense-tracker",
+      "status": { "en": "[Personal Project / Solo, AI-assisted]", "fr": "[Projet personnel / Solo, assisté par IA]" },
+      "desc": {
+        "en": "Windows app + read-only Android companion that imports bank statements (PDF/CSV) and categorizes them automatically: statistics, recurring bills, targets. Local-only, encrypted SQLite, signed Wi-Fi sync to the phone, CI. Built with AI coding agents; used monthly.",
+        "fr": "Application Windows + compagnon Android en lecture seule qui importe les relevés bancaires (PDF/CSV) et les catégorise automatiquement : statistiques, factures récurrentes, objectifs. 100 % local, SQLite chiffrée, synchronisation Wi-Fi signée vers le téléphone, CI. Développée avec des agents de code IA ; utilisée chaque mois."
+      }
+    },
     {
       "id": "ticket-analyzer",
       "tags": ["image", "ml"],

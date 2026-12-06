@@ -15,13 +15,15 @@ const PORT = 9877;
 const NO_PDF = process.argv.includes('--no-pdf');
 const DEFAULT_ROLE = 'qa-tools';
 
+const t = (field, lang) => (field == null ? '' : typeof field === 'string' ? field : field[lang] || field.en || '');
+
 function readJson(p) {
 	return JSON.parse(fs.readFileSync(p, 'utf8'));
 }
 
 const content = readJson(path.join(ROOT, 'content', 'cv.json'));
 const applications = readJson(path.join(ROOT, 'content', 'applications.json'));
-const template = fs.readFileSync(path.join(ROOT, 'templates', 'cv.html'), 'utf8');
+const { renderHtml, renderMarkdown, renderJsonResume } = require('./render');
 
 const roles = {};
 for (const file of fs.readdirSync(path.join(ROOT, 'content', 'roles'))) {
@@ -80,20 +82,29 @@ function resolveVariant(roleId, application) {
 const DESCRIPTION = 'Pierre Laclaverie — Test Automation Programmer / Tools Programmer. CV available in English and French (PDF).';
 const FAVICON = "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Crect%20width='100'%20height='100'%20rx='20'%20fill='%230056b3'/%3E%3Ctext%20x='50'%20y='50'%20font-family='Arial,sans-serif'%20font-size='48'%20font-weight='bold'%20fill='white'%20text-anchor='middle'%20dominant-baseline='central'%3EPL%3C/text%3E%3C/svg%3E";
 
+/* Writes a fully static page (no JS needed to read it) in EN at <dir>/ and FR at <dir>/fr/,
+   plus Markdown (cv-en.md, cv-fr.md) and JSON Resume (resume.json) next to it. */
 function writePage(dir, variant, { noindex, pdfBaseName, pageUrl }) {
 	variant.pdfBaseName = pdfBaseName;
-	fs.mkdirSync(dir, { recursive: true });
-	const esc = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
-	const html = template
-		.replaceAll('{{TITLE}}', `${content.meta.name} - CV`)
-		.replaceAll('{{DESCRIPTION}}', esc(DESCRIPTION))
-		.replaceAll('{{PAGE_URL}}', pageUrl)
-		.replaceAll('{{ROBOTS}}', noindex ? '<meta name="robots" content="noindex, nofollow" />' : '');
-	fs.writeFileSync(path.join(dir, 'index.html'), html);
-	fs.writeFileSync(
-		path.join(dir, 'content.js'),
-		'window.CV_CONTENT = ' + JSON.stringify(variant, null, '\t') + ';\n'
-	);
+	const urlPath = new URL(pageUrl).pathname; // '/', '/company/role/'
+	const frUrl = pageUrl + 'fr/';
+	for (const lang of ['en', 'fr']) {
+		const outDir = lang === 'en' ? dir : path.join(dir, 'fr');
+		fs.mkdirSync(outDir, { recursive: true });
+		const html = renderHtml(variant, lang, {
+			pageUrl: lang === 'en' ? pageUrl : frUrl,
+			altUrl: lang === 'en' ? frUrl : pageUrl,
+			altHref: lang === 'en' ? urlPath + 'fr/' : urlPath,
+			pdfHref: `${urlPath}${pdfBaseName}-${lang}.pdf`,
+			mdHref: `${urlPath}cv-${lang}.md`,
+			noindex,
+			description: DESCRIPTION,
+			favicon: FAVICON,
+		});
+		fs.writeFileSync(path.join(outDir, 'index.html'), html);
+		fs.writeFileSync(path.join(dir, `cv-${lang}.md`), renderMarkdown(variant, lang, { pageUrl: lang === 'en' ? pageUrl : frUrl, pdfUrl: `${new URL(pageUrl).origin}${urlPath}${pdfBaseName}-${lang}.pdf` }));
+	}
+	fs.writeFileSync(path.join(dir, 'resume.json'), renderJsonResume(variant, 'en', { pageUrl }));
 }
 
 // Hidden index of every generated CV version. Not linked from any page; noindex.
@@ -139,6 +150,8 @@ const MIME = {
 	'.js': 'application/javascript',
 	'.pdf': 'application/pdf',
 	'.woff2': 'font/woff2',
+	'.md': 'text/markdown; charset=utf-8',
+	'.json': 'application/json',
 };
 
 function startServer() {
@@ -177,7 +190,7 @@ async function generatePdfs(pages) {
 		const page = await browser.newPage();
 		for (const { dir, urlPath, pdfBaseName } of pages) {
 			for (const lang of ['en', 'fr']) {
-				await page.goto(`http://localhost:${PORT}${urlPath}?lang=${lang}`, {
+				await page.goto(`http://localhost:${PORT}${urlPath}${lang === 'fr' ? 'fr/' : ''}`, {
 					waitUntil: 'networkidle0',
 					timeout: 20000,
 				});
@@ -225,6 +238,22 @@ async function main() {
 	writeVersionsIndex();
 
 	fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nAllow: /\n');
+	// llms.txt: plain entry point for AI agents (https://llmstxt.org).
+	const site = 'https://laclaverie.github.io';
+	fs.writeFileSync(path.join(DIST, 'llms.txt'), [
+		`# ${content.meta.name} — CV`,
+		'',
+		`> ${t(content.experience[0].title, 'en')}, ${t(content.experience[0].company, 'en')}. Montréal, QC. French (native), English (professional).`,
+		'',
+		'## CV',
+		'',
+		`- [CV in English (Markdown)](${site}/cv-en.md)`,
+		`- [CV en français (Markdown)](${site}/cv-fr.md)`,
+		`- [JSON Resume](${site}/resume.json)`,
+		`- [PDF (EN)](${site}/pierre-laclaverie-cv-en.pdf)`,
+		`- [PDF (FR)](${site}/pierre-laclaverie-cv-fr.pdf)`,
+		'',
+	].join('\n'));
 	fs.writeFileSync(path.join(DIST, '404.html'), `<!DOCTYPE html>
 <html lang="en">
 <head>

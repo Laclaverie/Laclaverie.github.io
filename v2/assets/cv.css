@@ -175,8 +175,11 @@ h2 {
 .item-date { font-size: 0.9rem; font-style: italic; color: var(--muted); white-space: nowrap; }
 .item-company { font-weight: 600; color: var(--accent); font-size: 0.95rem; margin-bottom: 0.4rem; }
 
-.item-details { padding-left: 1.2rem; }
+/* Bullets are literal "•" glyphs in the markup (they survive PDF text extraction);
+   the native list marker is hidden and the glyph hangs in the gutter. */
+.item-details, .edu-list { list-style: none; padding-left: 1.2rem; margin: 0; }
 .item-details li { margin-bottom: 0.5rem; }
+.item-details li > .bullet, .edu-list li > .bullet { display: inline-block; width: 1.2rem; margin-left: -1.2rem; text-align: center; }
 
 /* ===== Projects ===== */
 .projects-grid {
@@ -215,6 +218,7 @@ h2 {
 
 /* ===== Education ===== */
 .edu-line { margin: 0.3rem 0; }
+.skills { margin-top: -0.25rem; }
 
 /* ===== Footer ===== */
 footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1.5rem 0 2rem; }

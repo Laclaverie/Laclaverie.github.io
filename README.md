@@ -28,17 +28,27 @@ v2/
                        # optional role-specific skills line.
     applications.json  # one entry per job application (~6 lines): path, company,
                        # role template, job title -> its own page + named PDFs.
-  templates/cv.html    # HTML shell (meta, favicon, placeholders)
+  render.js            # content -> static HTML (EN at /, FR at /fr/), Markdown, JSON Resume
   assets/cv.css        # screen + print styles (print block is enforced by the test)
-  assets/cv.js         # renders the page from content at runtime; EN/FR toggle
   assets/fonts/        # self-hosted Inter (identical PDF render on every OS / CI)
-  build.js             # content + role -> dist/: pages, per-page data, PDFs (puppeteer)
+  build.js             # content + role -> dist/: pages, cv-{en,fr}.md, resume.json,
+                       # llms.txt, PDFs (puppeteer prints the static pages)
   tests/check-pages.js # fails if any generated PDF exceeds two pages
   serve.js             # local preview of dist/ exactly as GitHub Pages serves it
 ```
 
 A per-company page lives at `/<company>/<role>/` (set to `noindex`), with PDFs named
-`pierre-laclaverie-cv-<company>-<role>-{en,fr}.pdf`. The default CV is at `/`.
+`pierre-laclaverie-cv-<company>-<role>-{en,fr}.pdf`. The default CV is at `/` (French at `/fr/`).
+
+### Readable by people *and* by software
+
+A lot of CVs are now read first by applicant-tracking systems and AI screening agents. So
+every page is plain static HTML that is complete without JavaScript, and each version also
+ships in formats machines parse without guessing: `cv-en.md` / `cv-fr.md`, `resume.json`
+([JSON Resume](https://jsonresume.org/schema)), schema.org `Person` data in the page, and a
+root `llms.txt`. In the PDFs, bullets are real text characters (not CSS markers) and every
+section has a standard heading, so text extraction keeps the structure. Same content
+everywhere — nothing hidden, nothing written only for machines.
 
 ## Commands
 
