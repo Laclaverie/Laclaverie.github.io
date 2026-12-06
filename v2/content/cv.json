@@ -63,8 +63,8 @@
       "id": "tools",
       "label": "skillsTools",
       "value": {
-        "en": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Visual Studio (debugger), Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, Confluence, OpenCV, Unity3D",
-        "fr": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, REST APIs, Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, OpenCV, Unity3D"
+        "en": "xUnit/NUnit, Catch2, JUnit reports, VS Test Adapter, Sharpmake, Visual Studio (debugger), Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, Confluence, OpenCV, Unity3D",
+        "fr": "xUnit/NUnit, Catch2, rapports JUnit, VS Test Adapter, Sharpmake, Visual Studio (débogueur), Perforce, Git/GitLab, TeamCity, GitLab CI, Jira, Confluence, OpenCV, Unity3D"
       }
     },
     {
